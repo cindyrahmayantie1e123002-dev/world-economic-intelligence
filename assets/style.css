@@ -1,0 +1,49 @@
+:root{--navy:#2F4858;--teal:#3D7A8A;--green:#5C8A62;--red:#B5574B;--bg:#F5F4EF;--card:#FFFFFF;--line:#E4E4DE;--ink:#2D3748;--mut:#718096}
+html,body,[class*="css"]{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.stApp{background:var(--bg)}
+.block-container{padding-top:1.6rem;padding-bottom:3rem;max-width:1400px}
+h1,h2,h3{color:var(--navy);letter-spacing:-.01em}
+h3{font-weight:600;margin-top:1.2rem}
+
+/* Sidebar */
+[data-testid=stSidebar]{background:var(--card);border-right:1px solid var(--line)}
+.flt{color:var(--mut);font-size:11px;letter-spacing:.12em;border-top:1px solid var(--line);padding-top:12px;margin-bottom:4px}
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"]{
+    background:#E6EFF1 !important;color:var(--teal) !important;border-radius:8px}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;border-radius:14px;padding:22px 26px;margin-bottom:16px}
+.hero h1{margin:0 0 4px;font-size:26px;color:#fff;font-weight:700}
+.hero p{margin:0 0 12px;opacity:.88}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 12px;margin:2px 6px 2px 0;font-size:12px}
+
+/* Kartu KPI dan metric */
+.kpi,[data-testid="stMetric"]{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;height:100%;box-shadow:0 1px 2px rgba(45,55,72,.04)}
+.kpi{border-left:4px solid var(--teal)}
+.kpi span,[data-testid="stMetricLabel"] p{color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.kpi b{display:block;font-size:24px;color:var(--navy);margin:4px 0;font-weight:700}
+.kpi small{color:var(--mut)}
+[data-testid="stMetricValue"]{color:var(--navy)}
+
+/* Grafik dan tabel */
+[data-testid="stPlotlyChart"]{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px}
+[data-testid="stDataFrame"]{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+[data-testid="stCaptionContainer"]{color:var(--mut)}
+
+/* Tombol bagian (segmented control) */
+div[data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]),
+div[data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]) > div,
+div[data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]) > div > div {
+    width:100% !important;max-width:100% !important;flex:1 1 100% !important;
+}
+[data-testid="stButtonGroup"]{display:flex !important;width:100% !important;margin:6px 0 22px}
+[data-testid="stButtonGroup"] > div{display:flex !important;width:100% !important;background:var(--card);
+     border:1px solid var(--line);border-radius:12px;padding:5px}
+[data-testid="stButtonGroup"] button{flex:1 1 0 !important;min-width:0 !important;min-height:50px !important;
+     justify-content:center !important;border:none !important;border-radius:9px !important;
+     background:transparent !important;white-space:nowrap !important}
+[data-testid="stButtonGroup"] button p{font-size:16px !important;font-weight:600 !important;color:var(--mut) !important}
+[data-testid="stButtonGroup"] button[aria-checked="true"],
+[data-testid="stButtonGroup"] button[kind="segmentedControlActive"]{background:var(--teal) !important}
+[data-testid="stButtonGroup"] button[aria-checked="true"] p,
+[data-testid="stButtonGroup"] button[kind="segmentedControlActive"] p{color:#fff !important}
